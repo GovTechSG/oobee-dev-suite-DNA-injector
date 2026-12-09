@@ -5,7 +5,7 @@ This is a sample Next.js 14 application with the oobee-genome integrated.
 ## Setup
 
 ```bash
-cd samples/next-js
+cd examples/next-js
 npm install
 ```
 

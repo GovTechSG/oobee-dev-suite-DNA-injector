@@ -5,7 +5,7 @@ This is a sample React project configured with Webpack and the oobee-genome.
 ## Setup
 
 ```bash
-cd samples/react-webpack
+cd examples/react-webpack
 npm install
 ```
 
