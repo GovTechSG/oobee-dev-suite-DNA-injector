@@ -41,6 +41,11 @@ module.exports = withOobeeDNA(nextConfig, {
 });
 ```
 
+> [!NOTE]
+> This example puts the plugin straight in `next.config.js` so that `npm run dev` works with no extra steps. The adapter only injects when `NODE_ENV=development` and webpack reports a dev build (and never in CI). See "Built-in safeguards" in the [oobee-genome README](../../oobee-genome/README.md#built-in-safeguards).
+>
+> In your own project, keep the plugin out of your production config: use a separate dev-only config (`next.config.oobee.js`) and run it with `npm run dev:oobee`, as described in the [oobee-genome README](../../oobee-genome/README.md).
+
 ## Inspecting DNA Attributes
 
 1. Open DevTools (F12 or Cmd+Opt+I)

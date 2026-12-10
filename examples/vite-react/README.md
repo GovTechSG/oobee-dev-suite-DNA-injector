@@ -36,7 +36,12 @@ export default defineConfig({
 });
 ```
 
-The injector runs in the `serve` mode, so it only transforms code during development HMR. For production builds, you can disable it or configure it differently.
+The injector runs in the `serve` mode, so it only transforms code during development HMR. It is not applied by `vite build`.
+
+> [!NOTE]
+> This example puts the plugin straight in `vite.config.js` so that `npm run dev` works with no extra steps. The adapter only injects while the Vite dev server runs (never in `vite build`, in CI, or when `NODE_ENV=production`). See "Built-in safeguards" in the [oobee-genome README](../../oobee-genome/README.md#built-in-safeguards).
+>
+> In your own project, keep the plugin out of your production config: use a separate dev-only config (`vite.config.oobee.ts`) and run it with `npm run dev:oobee`, as described in the [oobee-genome README](../../oobee-genome/README.md).
 
 ## Features
 

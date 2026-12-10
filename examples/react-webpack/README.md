@@ -35,6 +35,11 @@ The Webpack loader is configured in `webpack.config.js`:
 use: ["babel-loader", oobeeWebpack({ verbose: true })];
 ```
 
+> [!NOTE]
+> This example puts the plugin straight in `webpack.config.js` so that `npm run dev` works with no extra steps. The loader only injects when webpack `mode` is `development` (and never in CI or when `NODE_ENV=production`). See "Built-in safeguards" in the [oobee-genome README](../../oobee-genome/README.md#built-in-safeguards).
+>
+> In your own project, keep the plugin out of your production config: use a separate dev-only config (`webpack.config.oobee.js`) and run it with `npm run dev:oobee`, as described in the [oobee-genome README](../../oobee-genome/README.md).
+
 Each element in the rendered HTML will have three data attributes:
 
 - `data-oobee-path` - Source file path
