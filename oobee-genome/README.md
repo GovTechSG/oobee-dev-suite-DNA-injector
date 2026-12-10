@@ -164,6 +164,8 @@ export default defineConfig({
 });
 ```
 
+The plugin is also the default export, so `import oobeeVite from "@govtechsg/oobee-genome/adapters/vite"` works too (the example apps use this form).
+
 **Step 3: Update package.json scripts**
 
 Add these scripts to your `package.json`:
