@@ -5,7 +5,7 @@ This is a sample Vite + React project with the oobee-genome integrated.
 ## Setup
 
 ```bash
-cd samples/vite-react
+cd examples/vite-react
 npm install
 ```
 
@@ -60,7 +60,7 @@ Example:
 ```html
 <div
   class="app-header"
-  data-oobee-path="/path/to/samples/vite-react/src/App.jsx"
+  data-oobee-path="/path/to/examples/vite-react/src/App.jsx"
   data-oobee-line="12"
   data-oobee-column="5"
 ></div>
