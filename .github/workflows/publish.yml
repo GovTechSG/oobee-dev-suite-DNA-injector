@@ -67,6 +67,11 @@ jobs:
       - run: npm ci --ignore-scripts
         continue-on-error: false
 
+      # Release gate: same tests as test.yml (pull requests). `publish` needs
+      # this job, so a failing test stops the release before anything is packed.
+      - name: Run tests
+        run: npm test
+
       - name: Pack tarball
         id: pack
         run: |
