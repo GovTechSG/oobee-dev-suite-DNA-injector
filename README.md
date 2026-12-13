@@ -90,6 +90,18 @@ npm install
 npm test
 ```
 
+The `Test` workflow runs `npm test` on every pull request, and `publish.yml` runs it again before anything is published to npm.
+
+### What to do when a test fails or is flaky
+
+1. A red check is never ignored, and never merged over.
+2. The pull request author looks first. For failures on `master`, in a scheduled run or in a release run, the QE looks first and tells the team.
+3. If the log shows an infrastructure problem (runner lost, download timeout, job hung), re-run the failed jobs once. If it fails again, treat it as a real failure.
+4. Do not add retries to hide a failing test. This repository uses none.
+5. A flaky test (passes only on retry, or fails then passes on a re-run with no code change) gets an issue within one working day, with the run link. Fix it within the sprint. If it is not fixed after 2 weeks, skip it with a comment that links the issue, so the checks stay trustworthy.
+6. A failing test in `publish.yml` stops the release. Re-run once for an infrastructure problem; otherwise stop and tell the team. Do not bypass the check by editing the workflow on a branch.
+7. After a month, review the pass rate of the tests (`gh run list --workflow test.yml`) and adjust this rule.
+
 ## Contributing
 
 Issues and pull requests are welcome. Open PRs against `master`. The `test` workflow runs on every PR. Please make sure it passes. Report security issues privately as described in [SECURITY.md](SECURITY.md), not in public issues.
